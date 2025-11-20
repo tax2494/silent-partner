@@ -1,0 +1,29 @@
+[functions]
+
+[functions.plaid-webhook]
+verify_jwt = false
+
+[functions.plaid-exchange]
+verify_jwt = true
+
+[functions.audit-pack]
+enabled = true
+verify_jwt = true
+import_map = "./functions/audit-pack/deno.json"
+# Uncomment to specify a custom file path to the entrypoint.
+# Supported file extensions are: .ts, .js, .mjs, .jsx, .tsx
+entrypoint = "./functions/audit-pack/index.ts"
+# Specifies static files to be bundled with the function. Supports glob patterns.
+# For example, if you want to serve static HTML pages in your function:
+# static_files = [ "./functions/audit-pack/*.html" ]
+
+[functions.upload-receipt]
+enabled = true
+verify_jwt = true
+import_map = "./functions/upload-receipt/deno.json"
+# Uncomment to specify a custom file path to the entrypoint.
+# Supported file extensions are: .ts, .js, .mjs, .jsx, .tsx
+entrypoint = "./functions/upload-receipt/index.ts"
+# Specifies static files to be bundled with the function. Supports glob patterns.
+# For example, if you want to serve static HTML pages in your function:
+# static_files = [ "./functions/upload-receipt/*.html" ]

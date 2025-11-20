@@ -1,0 +1,10 @@
+{
+  "webhook_type": "TRANSACTIONS",
+  "webhook_code": "DEFAULT_UPDATE",
+  "item_id": "sandbox-item-123",
+  "new_transactions": 2,
+  "removed_transactions": [],
+  "environment": "sandbox",
+  "account_ids": ["sandbox-account-123"],
+  "initial_update_complete": true
+}

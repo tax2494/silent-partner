@@ -1,0 +1,6 @@
+// supabase/functions/upload-receipt/index.ts  (Week-4 local bypass)
+import { serve } from 'https://deno.land/std@0.200.0/http/server.ts'
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.1'
+import { v4 } from 'https://esm.sh/uuid@9.0.1'
+const supabase = createClient('http://localhost:54321','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5NjZ9.EGIM96RAZx35lJzdJsyH-qQwv8Hdp7fsn3W0YpN81IU',{auth:{persistSession:false}})
+serve(async (req)=>{if(req.method!=='POST')return new Response('Method not allowed',{status:405});const form=await req.formData(),file=form.get('file'),txnId=form.get('txn_id');if(!file||!txnId)return new Response('Missing file or txn_id',{status:400});const ext=file.name.split('.').pop(),path=${txnId}/.;const{error:upError}=await supabase.storage.from('receipts').upload(path,file,{upsert:true});if(upError)throw upError;await supabase.from('receipts').insert({txn_id:txnId,file_name:path});const publicURL=supabase.storage.from('receipts').getPublicUrl(path).data.publicUrl;await supabase.from('txns').update({receipt_url:publicURL}).eq('id',txnId);return new Response(JSON.stringify({url:publicURL}),{headers:{'Content-Type':'application/json'},status:200});})
